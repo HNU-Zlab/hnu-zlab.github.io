@@ -1,0 +1,220 @@
+/* Only the replacement video section uses these rules. */
+#film .player,
+#film .player-stage {
+  display: block;
+  min-width: 0;
+}
+
+#film .video-box {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+#film .video-box video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 348;
+  object-fit: contain;
+  background: #fff;
+}
+
+#film .view-label {
+  position: absolute;
+  top: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .9);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+#film .view-ext { left: 10px; }
+#film .view-wrist { left: calc(51.6% + 8px); }
+
+#film .cond-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px 32px;
+  margin-top: 22px;
+}
+
+#film .cond-group {
+  color: #1d61b8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#film .cond-meta h3 { margin-top: 4px; }
+#film #cond-desc {
+  max-width: 680px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+#film .cond-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 14px;
+}
+
+#film .button-small { padding: 10px 18px; }
+
+#film .timing {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+#film .timing > div { padding: 12px 16px; }
+#film .timing > div + div { border-left: 1px solid var(--line); }
+#film .timing dt { color: var(--muted); font-size: 14px; }
+#film .timing dd {
+  margin: 3px 0 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Two compact groups replace the tall sidebar; the video keeps its full width. */
+#film .player-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+#film .tab-group {
+  flex: 0 0 100%;
+  margin: 10px 0 2px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#film .tab-group:first-child { margin-top: 0; }
+#film .player-tabs button {
+  flex: 1 1 calc((100% - 40px) / 6);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+#film .player-tabs button img {
+  flex: 0 0 56px;
+  display: block;
+  width: 56px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+#film .player-tabs button:hover { border-color: #a4a4ac; }
+#film .player-tabs button[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+#film .player-foot,
+#film .cond-status {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#film .text-button.inline { display: inline; padding: 0; }
+#film .film { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+#film .film-size { margin-left: 4px; color: var(--muted); font-size: 14px; }
+#film .film-box { margin-top: 20px; }
+#film .film-box video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  object-fit: contain;
+  background: #fff;
+}
+
+#film .film-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#film .film-chapters button {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+#film .film-chapters button span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#film .film-chapters button:hover { border-color: var(--blue); }
+
+@media (max-width: 1100px) {
+  #film .player-tabs button { flex-basis: calc((100% - 16px) / 3); }
+  #film .cond-meta { grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; }
+  #film .timing > div { padding: 10px; }
+  #film .timing dd { font-size: 18px; }
+}
+
+@media (max-width: 734px) {
+  #film .cond-meta { grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+  #film .timing { width: 100%; }
+  #film .timing > div { padding: 10px 8px; }
+  #film .timing dd { font-size: 18px; }
+  #film .player-tabs { margin-top: 20px; }
+  #film .player-tabs button { flex-basis: calc((100% - 8px) / 2); }
+  #film .player-tabs button img { flex-basis: 48px; width: 48px; height: 28px; }
+  #film .view-label { top: 6px; padding: 3px 5px; font-size: 10px; }
+  #film .view-ext { left: 6px; }
+  #film .view-wrist { left: calc(51.6% + 5px); }
+  #film .video-box, #film .film-box video { border-radius: 12px; }
+  #film .film-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #film .film > button { flex-wrap: wrap; text-align: center; }
+}
