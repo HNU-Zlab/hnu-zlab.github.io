@@ -19,7 +19,8 @@
 <link rel="icon" href="./assets/star-icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./assets/paper/fig1.svg">
 <link rel="stylesheet" href="./project.css?v=35">
-<script src="./project.js?v=34" defer></script>
+<link rel="stylesheet" href="./video-layout.css?v=2">
+<script src="./project.js?v=35" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -205,7 +206,6 @@
     </div>
 
     <div class="player" id="player">
-      <div class="player-tabs" role="tablist" aria-label="Recorded conditions" id="cond-tabs"></div>
       <div class="player-stage" id="cond-panel" role="tabpanel">
         <div class="video-box">
           <video id="cond-video" playsinline muted controls preload="none" width="1280" height="348" aria-describedby="cond-desc"></video>
@@ -226,8 +226,9 @@
             <div><dt>Calls</dt><dd id="t-calls">145</dd></div>
           </dl>
         </div>
-        <p class="player-foot">Recorded at 2× playback. Timing per policy call on an Intel Core i7-14700K CPU with two PyTorch threads, covering preprocessing, prediction with ensembling and postprocessing (paper Table S2). Ten of eleven conditions ran at 20.0 Hz. The sensor-noise run reached 15.0 Hz, as it adds online noise injection and logging. <button class="text-button inline" type="button" data-zoom="./assets/paper/tableS2.svg" data-title="Paper Table S2" data-caption="Paper Table S2, original vector typesetting: CPU timing during the selected rollouts.">Open Table S2</button></p>
       </div>
+      <div class="player-tabs" role="tablist" aria-label="Recorded conditions" id="cond-tabs"></div>
+        <p class="player-foot">Recorded at 2× playback. Timing per policy call on an Intel Core i7-14700K CPU with two PyTorch threads, covering preprocessing, prediction with ensembling and postprocessing (paper Table S2). Ten of eleven conditions ran at 20.0 Hz. The sensor-noise run reached 15.0 Hz, as it adds online noise injection and logging. <button class="text-button inline" type="button" data-zoom="./assets/paper/tableS2.svg" data-title="Paper Table S2" data-caption="Paper Table S2, original vector typesetting: CPU timing during the selected rollouts.">Open Table S2</button></p>
     </div>
 
     <div class="film">

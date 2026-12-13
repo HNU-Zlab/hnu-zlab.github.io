@@ -55,11 +55,14 @@
     S4: 'Figure S4. Placement under low exposure and low native resolution. The first sequence shows the bowl through its release onto the plate with manual 7.8 ms exposure in both views. The second uses native capture at 160×90 (external) and 424×240 (wrist) at 30 FPS, followed by the same policy preprocessing.'
   };
   const tabsHost = $('#cond-tabs'), cv = $('#cond-video'), playBtn = $('#cond-play'), framesBtn = $('#cond-frames');
+  // Arrange the existing groups for display; keep condition data and the initial selection unchanged.
+  const groupOrder = { ref: 0, plus: 1, extra: 2 };
+  const tabOrder = COND.map((_, i) => i).sort((a, b) => groupOrder[COND[a].g] - groupOrder[COND[b].g]);
   let condIdx = 0, postersOn = false;
 
   function selectCond(i, play) {
     condIdx = i; const c = COND[i];
-    $$('[role=tab]', tabsHost).forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+    $$('[role=tab]', tabsHost).forEach(b => { const active = b.id === 'ctab-' + c.id; b.setAttribute('aria-selected', String(active)); b.tabIndex = active ? 0 : -1; });
     $('#cond-panel').setAttribute('aria-labelledby', 'ctab-' + c.id);
     $('#cond-group').textContent = GROUPS[c.g];
     $('#cond-title').textContent = c.label;
@@ -83,7 +86,8 @@
 
   if (tabsHost && cv) {
     let lastG = '';
-    COND.forEach((c, i) => {
+    tabOrder.forEach(i => {
+      const c = COND[i];
       if (c.g !== lastG) { const gl = h('p', 'tab-group', GROUPS[c.g]); gl.setAttribute('aria-hidden', 'true'); tabsHost.append(gl); lastG = c.g; }
       const b = h('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'ctab-' + c.id; b.setAttribute('aria-controls', 'cond-panel');
       b.setAttribute('aria-selected', String(i === 0)); b.tabIndex = i === 0 ? 0 : -1;
@@ -94,9 +98,10 @@
     });
     tabsHost.addEventListener('keydown', e => {
       const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-      let i;
-      if (e.key in map) i = (condIdx + map[e.key] + COND.length) % COND.length;
-      else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = COND.length - 1; else return;
+      let position = tabOrder.indexOf(condIdx);
+      if (e.key in map) position = (position + map[e.key] + tabOrder.length) % tabOrder.length;
+      else if (e.key === 'Home') position = 0; else if (e.key === 'End') position = tabOrder.length - 1; else return;
+      const i = tabOrder[position];
       e.preventDefault(); selectCond(i, false); $('#ctab-' + COND[i].id).focus();
     });
     playBtn.addEventListener('click', () => playCond());
