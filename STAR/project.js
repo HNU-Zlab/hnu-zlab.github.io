@@ -22,18 +22,62 @@
   }
   document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>renderChart(b.dataset.size)));renderChart('small');
   const cases={
-    layout:['Object layout','A basket and carton are added as distractors around the bowl-placement workspace.','01_layout'],
-    viewpoint:['Camera viewpoint','The external camera is physically repositioned and rotated; the wrist camera retains its setup.','02_viewpoint'],
-    robot:['Robot initial state','The first joint’s preparation target is offset by +5° from the reference start.','03_robot'],
-    lighting:['Lighting','Room illumination is physically reduced while the cameras retain their nominal automatic exposure settings.','04_lighting'],
-    texture:['Background texture','The work mat is replaced, changing the appearance and texture of the workspace.','05_texture'],
-    noise:['Sensor noise','Independent Gaussian noise is added online to both camera inputs before they enter the policy.','06_noise'],
-    baseline:['Reference','The nominal bowl-placement setup, with no added perturbation.','00_baseline'],
-    left:['Target position · 2 cm left','The bowl starts approximately 2 cm to the left of its reference position.','07_left'],
-    occlusion:['Physical occlusion','A fixed cardboard-and-paper occluder partially obstructs the observed scene.','08_occlusion'],
-    exposure78:['Low camera exposure','Both cameras use lower native exposure settings; scene lighting is kept at the reference condition.','09_exposure78'],
-    blur2:['Low native resolution','Both camera resolutions are lowered using their native acquisition modes, reducing image detail.','10_blur2']
-  };
+  "layout": [
+    "Object layout",
+    "A basket and a carton are added as distractors around the workspace.",
+    "01_layout"
+  ],
+  "viewpoint": [
+    "Camera viewpoint",
+    "The external camera is physically moved and rotated. The wrist camera keeps its setup.",
+    "02_viewpoint"
+  ],
+  "robot": [
+    "Robot initial state",
+    "The first joint’s preparation target is offset by +5° from the reference start.",
+    "03_robot"
+  ],
+  "lighting": [
+    "Lighting",
+    "Room lighting is physically reduced. The cameras keep their nominal automatic exposure.",
+    "04_lighting"
+  ],
+  "texture": [
+    "Background texture",
+    "The work mat is replaced, changing the appearance and texture of the workspace.",
+    "05_texture"
+  ],
+  "noise": [
+    "Sensor noise",
+    "Independent Gaussian noise (σ = 10/255) is added online to both 256² camera images before every policy call. The clip shows the noisy policy inputs.",
+    "06_noise"
+  ],
+  "baseline": [
+    "Reference",
+    "The nominal bowl-placement setup with no added perturbation. Each other condition changes one factor from here.",
+    "00_baseline"
+  ],
+  "left": [
+    "Target shift, 2 cm left",
+    "The bowl starts about 2 cm to the left of its reference position.",
+    "07_left"
+  ],
+  "occlusion": [
+    "Physical occlusion",
+    "A fixed cardboard-and-paper occluder partly blocks the scene while the bowl is picked up and placed.",
+    "08_occlusion"
+  ],
+  "exposure78": [
+    "Low camera exposure",
+    "Both cameras use a manual 7.8 ms exposure. Scene lighting stays at the reference level.",
+    "09_exposure78"
+  ],
+  "blur2": [
+    "Low native resolution",
+    "Both cameras capture at low native resolution (160 × 90 external, 424 × 240 wrist), followed by the same preprocessing.",
+    "10_blur2"
+  ]
+};
   let selected='layout';
   function setCondition(id){
     if(!cases[id])return;selected=id;const [title,copy,file]=cases[id];
@@ -57,7 +101,14 @@
   }
   $('#watch-condition').addEventListener('click',()=>jumpTo(selected));
   const dialog=$('#figure-dialog');let previousFocus;
-  function openFigure(button){previousFocus=button;$('#dialog-image').src=button.dataset.zoom;$('#dialog-image').alt=button.dataset.caption||'Research figure';$('#dialog-caption').textContent=button.dataset.caption||'';if(dialog.showModal)dialog.showModal();else window.open(button.dataset.zoom,'_blank','noopener');}
+  function openFigure(button){previousFocus=button;$('#dialog-title').textContent=button.dataset.title||'Figure';$('#dialog-image').src=button.dataset.zoom;$('#dialog-image').alt=button.dataset.caption||'Research figure';$('#dialog-caption').textContent=button.dataset.caption||'';if(dialog.showModal)dialog.showModal();else window.open(button.dataset.zoom,'_blank','noopener');}
   document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>openFigure(b)));
   $('#close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>previousFocus?.focus());dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
+  $('#copy-summary')?.addEventListener('click', async () => {
+    const text = $('#summary-text').textContent.trim(), st = $('#copy-status');
+    try { await navigator.clipboard.writeText(text); st.textContent = 'Copied.'; }
+    catch { const r = document.createRange(); r.selectNodeContents($('#summary-text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent = 'Selected, press Ctrl/⌘ + C.'; }
+    setTimeout(() => { st.textContent = ''; }, 3000);
+  });
+
 })();

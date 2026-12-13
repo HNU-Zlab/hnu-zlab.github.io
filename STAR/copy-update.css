@@ -1,0 +1,60 @@
+/* Spacing for the v2 explanations within the existing v3 layout. */
+.button-soon {
+  border: 0;
+  background: #eeeeF1;
+  color: #67676f;
+  cursor: default;
+}
+
+.nav-paper.is-soon {
+  border: 0;
+  cursor: default;
+}
+
+.story-copy .two-problems {
+  margin: 20px 0;
+  padding-left: 23px;
+}
+
+.story-copy .two-problems li + li { margin-top: 14px; }
+.copy-explainer {
+  margin-top: 38px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.copy-explainer h3 { max-width: 760px; }
+.copy-explainer p:not(.eyebrow) {
+  max-width: 950px;
+  margin-top: 16px;
+  color: #626269;
+  font-size: 17px;
+}
+
+.copy-protocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.summary {
+  margin-top: 34px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+}
+
+.summary-label { color: var(--muted); font-size: 14px; font-weight: 600; }
+#summary-text { margin: 12px 0 20px; font-size: 17px; }
+.copy-status { margin-left: 12px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 734px) {
+  .copy-protocol { grid-template-columns: 1fr; gap: 16px; }
+  .copy-explainer p:not(.eyebrow), #summary-text { font-size: 16px; }
+  .summary { padding: 18px; }
+}
