@@ -18,9 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/star-icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./assets/paper/fig1.svg">
-<link rel="stylesheet" href="./project.css?v=35">
+<link rel="stylesheet" href="./project.css?v=36">
 <link rel="stylesheet" href="./video-layout.css?v=2">
-<script src="./project.js?v=35" defer></script>
+<script src="./project.js?v=36" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,10 +63,10 @@
     </div>
   </div>
   <figure class="paper-figure hero-figure">
-    <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig1.svg" data-title="Paper Figure 1" data-caption="Figure 1. VLA-level robustness with nearly 13,000× fewer parameters. (a) STAR retains high clean success while matching the perturbed success of billion-parameter VLAs. (b) Trained from scratch on clean demonstrations alone, the 0.59M-parameter STAR reaches 65.95% on LIBERO-Plus, 29.50 points above MINERVA-0.5M. Representative models are shown; Tab. 1 gives the full comparison." aria-label="Enlarge paper Figure 1">
+    <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig1.svg" data-title="Policy size and success rates" aria-label="Enlarge paper Figure 1">
       <img src="./assets/paper/fig1.svg" width="495" height="171" alt="Paper Figure 1. (a) LIBERO-Plus versus standard LIBERO success; (b) LIBERO-Plus success versus deployed parameters on a log scale. STAR (ours, 0.59M) reaches 65.95% on LIBERO-Plus, 29.5 points above MINERVA-0.5M, with about 13,000 times fewer parameters than OpenVLA-OFT. Representative models are shown.">
     </button>
-    <figcaption><b>Figure 1.</b> VLA-level robustness with nearly 13,000× fewer parameters. (a) STAR retains high clean success while matching the perturbed success of billion-parameter VLAs. (b) Trained from scratch on clean demonstrations alone, the 0.59M-parameter STAR reaches 65.95% on LIBERO-Plus, 29.50 points above MINERVA-0.5M. Representative models are shown; <a href="#table1">Tab. 1</a> gives the full comparison.</figcaption>
+
   </figure>
 </section>
 
@@ -79,12 +79,17 @@
     </div>
 
     <div class="idea-grid">
-      <figure class="paper-figure">
-        <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig3.svg" data-title="Paper Figure 3" data-caption="Paper Figure 3, original vector artwork: state-preserving appearance corruptions." aria-label="Enlarge paper Figure 3">
-          <img src="./assets/paper/fig3.svg" width="241" height="189" loading="lazy" alt="Paper Figure 3. One LIBERO frame shown clean and under seven corruption families: exposure, sensor noise, illumination, texture, blur or digital, occlusion and mixture. Pixel statistics change while scene geometry, robot state and expert action stay unchanged.">
-        </button>
-        <figcaption>Paper Figure 3. Only pixels change; state, task and expert action stay identical.</figcaption>
-      </figure>
+      <div class="paper-figure samples" role="group" aria-label="Clean view and seven appearance changes">
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/clean.png" data-title="Clean"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/clean.png" alt="">clean</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/exposure.png" data-title="Exposure"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/exposure.png" alt="">exposure</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/sensor_noise.png" data-title="Sensor noise"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/sensor_noise.png" alt="">sensor noise</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/illumination.png" data-title="Illumination"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/illumination.png" alt="">illumination</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/texture.png" data-title="Texture"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/texture.png" alt="">texture</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/blur_digital.png" data-title="Blur / digital"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/blur_digital.png" alt="">blur / digital</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/occlusion.png" data-title="Occlusion"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/occlusion.png" alt="">occlusion</button>
+        <button type="button" class="figure-zoom" data-zoom="./assets/paper/corruptions/mixture.png" data-title="Mixture"><img width="128" height="128" loading="lazy" src="./assets/paper/corruptions/mixture.png" alt="">mixture</button>
+      </div>
+
       <div class="idea-copy">
         <p class="lead-small">Copying the frame alone gives a first gain. STAR adds two things that plain augmentation leaves unsolved.</p>
         <ol class="two-problems">
@@ -113,10 +118,10 @@
     </div>
 
     <figure class="paper-figure wide-figure">
-      <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig2.svg" data-title="Paper Figure 2" data-caption="Figure 2. STAR: privileged self-distillation inside one tiny policy. Each clean demonstration view Iᶜ and its state-preserving corrupted counterpart Iⁿ share physical state s, task k, random crop, target chunk A*, and network weights. (a) SID projects pre-fusion features fᵘ to zᵘ, aligns cross-view embeddings (L_inv), and partitions mini-batches into task–camera strata Z_gᵘ (g=(k,v)) to average per-stratum variance (Ω_var→L_var) and covariance (Ω_cov→L_cov) penalties against within-group collapse. (b) SDAR decodes coarse chunks Â₀ᵘ, queries unpooled spatial maps Fᵘ via a residual cross-attention refiner R_ψ for Â₁ᵘ, and distills stop-gradient clean predictions into corrupted ones (L_act⁽ʲ⁾) alongside demonstration losses (L_BC⁽ʲ⁾) at both stages. Only the deployed policy (clean branch + refiner, 591,199 parameters) runs at test time; the corrupted stream and p_ϕ are training-only." aria-label="Enlarge paper Figure 2">
+      <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig2.svg" data-title="STAR architecture" aria-label="Enlarge paper Figure 2">
         <img src="./assets/paper/fig2.svg" width="495" height="214" loading="lazy" alt="Paper Figure 2. STAR architecture. Clean and corrupted views share an encoder and MLP-Mixer head. (a) SID projects pre-fusion features, aligns them across views and applies variance and covariance penalties within task–camera strata. (b) SDAR refines coarse action chunks with a cross-attention spatial refiner and distills stop-gradient clean predictions into corrupted ones at both stages. Only the deployed policy, 591,199 parameters, runs at test time.">
       </button>
-      <figcaption><b>Figure 2. STAR: privileged self-distillation inside one tiny policy.</b> Each clean demonstration view <i>I</i><sup>c</sup> and its state-preserving corrupted counterpart <i>I</i><sup>n</sup> share physical state <i>s</i>, task <i>k</i>, random crop, target chunk <i>A</i>*, and network weights. <b>(a) SID</b> projects pre-fusion features <i>f</i><sup>u</sup> to <i>z</i><sup>u</sup>, aligns cross-view embeddings (ℒ<sub>inv</sub>), and partitions mini-batches into task–camera strata <i>Z</i><sub><i>g</i></sub><sup>u</sup> (<i>g</i>=(<i>k</i>,<i>v</i>)) to average per-stratum variance (Ω<sub>var</sub>→ℒ<sub>var</sub>) and covariance (Ω<sub>cov</sub>→ℒ<sub>cov</sub>) penalties against within-group collapse. <b>(b) SDAR</b> decodes coarse chunks <i>Â</i><sub>0</sub><sup>u</sup>, queries unpooled spatial maps <i>F</i><sup>u</sup> via a residual cross-attention refiner <i>R</i><sub>ψ</sub> for <i>Â</i><sub>1</sub><sup>u</sup>, and distills stop-gradient clean predictions into corrupted ones (ℒ<sub>act</sub><sup>(<i>j</i>)</sup>) alongside demonstration losses (ℒ<sub>BC</sub><sup>(<i>j</i>)</sup>) at both stages. Only the <b>deployed policy</b> (clean branch + refiner, 591,199 parameters) runs at test time; the corrupted stream and <i>p</i><sub>ϕ</sub> are training-only.</figcaption>
+
     </figure>
 
     <div class="inference-strip">
@@ -131,19 +136,20 @@
         <p class="eyebrow">Why “stratified”?</p>
         <h3 class="h3-big">A batch can look diverse while every group has collapsed.</h3>
         <p>The encoder is told the task <i>k</i> and camera <i>v</i>. That lets it satisfy a batch-wide variance penalty with identity alone, mapping every scene state of a group to the same point. SID holds <i>(k, v)</i> fixed inside each stratum, so only real scene variation such as object pose or gripper contact can supply variance.</p>
+        <p>With SDAR fixed, grouping by task and camera raises LIBERO-Plus success from 64.3% to 66.0% for STAR-0.5M. The dashed lines show the global batch result.</p>
+        <details class="derivation">
+          <summary>Why the batch penalty can vanish</summary>
+          <p>By the law of total covariance, batch covariance is the sum of the average covariance within groups and the covariance of group means.</p>
+          <p>If the encoder always returns the group mean, clean and corrupted views agree exactly. Within each group the covariance is zero. If every feature has variance at least 1 − ε across group means, the batch variance penalty is zero, while each group incurs the maximum penalty of 1 − √ε.</p>
+        </details>
       </div>
       <div class="collapse-figs">
+
         <figure class="paper-figure">
-          <button class="figure-zoom" type="button" data-zoom="./assets/paper/prop1.svg" data-title="Paper Proposition 1" data-caption="Proposition 1 and proof, original vector typesetting from paper Section 3.2." aria-label="Enlarge Proposition 1">
-            <img src="./assets/paper/prop1.svg" width="241" height="248" loading="lazy" alt="Proposition 1. The pooled batch covariance decomposes into a within-group state term and a between-group identity term. A degenerate encoder that outputs the group mean achieves zero alignment loss and zero batch-level variance loss, yet suffers the maximal within-group penalty in every stratum. Proof follows from the law of total covariance.">
-          </button>
-          <figcaption>Proposition 1, paper §3.2.</figcaption>
-        </figure>
-        <figure class="paper-figure">
-          <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig6.svg" data-title="Paper Figure 6" data-caption="Figure 6. Effect of the stratification partition (STAR-0.5M, SDAR fixed). Task–camera strata give the best Plus and Avg. The dashed line marks the global batch; each panel has its own cropped y-axis." aria-label="Enlarge paper Figure 6">
+          <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig6.svg" data-title="Stratification results" aria-label="Enlarge paper Figure 6">
             <img src="./assets/paper/fig6.svg" width="235" height="117" loading="lazy" alt="Paper Figure 6. Effect of the stratification partition for STAR-0.5M with SDAR fixed. LIBERO-Plus: global batch 64.3, per camera 63.0, random strata 65.0, task × camera (STAR) 66.0. Task–camera strata give the best Plus and Avg.">
           </button>
-          <figcaption><b>Figure 6.</b> Effect of the stratification partition (STAR-0.5M, SDAR fixed). Task–camera strata give the best Plus and Avg. The dashed line marks the global batch; each panel has its own cropped y-axis.</figcaption>
+
         </figure>
       </div>
     </div>
@@ -157,18 +163,41 @@
       <div><p class="eyebrow">02 · Benchmark</p><h2 id="bench-title">Six kinds of change, one tiny policy.</h2></div>
       <p>LIBERO-Plus perturbs lighting, sensor noise, background, camera viewpoint, robot initial state and object layout. No LIBERO-Plus data is used for training. Pixel-level corruption carries over to geometry: STAR-0.5M leads every unified VLA on robot initial state and object layout.</p>
     </div>
-    <figure class="paper-figure wide-figure" id="table1">
-      <div class="figure-scroll" tabindex="0" role="region" aria-label="Paper Table 1, scrollable">
-        <button class="figure-zoom" type="button" data-zoom="./assets/paper/table1.svg" data-title="Paper Table 1" data-caption="Paper Table 1, original vector typesetting: comparison with state-of-the-art VLAs and compact policies on LIBERO and LIBERO-Plus (8,493 non-language variants)." aria-label="Enlarge paper Table 1">
-          <img src="./assets/paper/table1.svg" width="502" height="365" loading="lazy" alt="Paper Table 1. Success rates of 18 policies on LIBERO and LIBERO-Plus by perturbation category: per-suite specialists OpenVLA, WorldVLA, NORA, UniVLA, OpenVLA-OFT no-wrist, RIPT-VLA and OpenVLA-OFT; unified policies SmolVLA, Spike-driven VLA, pi0, pi0-Fast, OpenVLA-OFT mixed-suite, MINERVA distilled and scratch at 0.5M and 5M, and STAR-0.5M and STAR-5M. STAR-0.5M: 0.59M parameters, Std 96.45, Plus 65.95, Avg 81.20. STAR-5M: 4.96M, 97.80, 66.88, 82.34. OpenVLA-OFT four per-suite checkpoints: Plus 67.80. OpenVLA-OFT mixed-suite: Plus 65.57.">
-        </button>
-      </div>
-      <figcaption>Paper Table 1, original vector typesetting. Select to enlarge.</figcaption>
-    </figure>
+    <div class="data-scroll" id="table1" tabindex="0" role="region" aria-label="Full benchmark comparison">
+      <table class="main-results-table" aria-label="LIBERO and LIBERO-Plus success rates in percent"><thead>
+        <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Regime</th><th scope="col" rowspan="2">Params</th><th scope="col" rowspan="2">Compression ↑</th><th scope="colgroup" colspan="3">Appearance shifts (%)</th><th scope="colgroup" colspan="3" class="split">Geometry &amp; state shifts (%)</th><th scope="colgroup" colspan="3" class="split">Summary (%)</th></tr>
+        <tr><th scope="col">Light</th><th scope="col">Noise</th><th scope="col">Background</th><th scope="col" class="split">Camera</th><th scope="col">Robot</th><th scope="col">Layout</th><th scope="col" class="split">Std.</th><th scope="col">Plus</th><th scope="col">Avg.</th></tr></thead><tbody>
+        <tr class="table-group"><th colspan="13" scope="rowgroup">Per-suite specialists · 4 separately trained checkpoints</th></tr>
+        <tr class="data-row"><th scope="row">OpenVLA</th><td>Web VLM</td><td>4×7.54B</td><td>1.0×</td><td>8.10</td><td>15.20</td><td>34.80</td><td class="split">0.80</td><td>3.50</td><td>28.50</td><td class="split">76.50</td><td>14.27</td><td>45.39</td></tr>
+        <tr class="data-row"><th scope="row">WorldVLA (256²)</th><td>Web VLM</td><td>4×7.00B</td><td>1.1×</td><td>43.70</td><td>10.90</td><td>17.10</td><td class="split">0.10</td><td>27.90</td><td>38.00</td><td class="split">79.10</td><td>22.03</td><td>50.57</td></tr>
+        <tr class="data-row"><th scope="row">NORA (Long)</th><td>Web VLM</td><td>4×3.76B</td><td>2.0×</td><td>45.70</td><td>12.80</td><td>58.60</td><td class="split">2.20</td><td>37.00</td><td>62.10</td><td class="split">87.90</td><td>34.30</td><td>61.10</td></tr>
+        <tr class="data-row"><th scope="row">UniVLA</th><td>Web VLM</td><td>4×7.00B</td><td>1.1×</td><td>69.00</td><td>21.20</td><td>81.00</td><td class="split">1.80</td><td>46.20</td><td>31.90</td><td class="split">95.20</td><td>38.03</td><td>66.62</td></tr>
+        <tr class="data-row"><th scope="row">OpenVLA-OFT<sub>w</sub> <small>(no wrist camera)</small></th><td>Web VLM</td><td>4×7.50B</td><td>1.0×</td><td>76.80</td><td>49.90</td><td>93.60</td><td class="split">10.40</td><td>38.70</td><td>69.90</td><td class="split">95.30</td><td>53.16</td><td>74.23</td></tr>
+        <tr class="data-row"><th scope="row">RIPT-VLA</th><td>Web + RL</td><td>4×7.00B</td><td>1.1×</td><td>88.40</td><td>73.50</td><td>91.60</td><td class="split">55.20</td><td>31.20</td><td>74.20</td><td class="split">97.50</td><td>66.76</td><td>82.13</td></tr>
+        <tr class="data-row"><th scope="row">OpenVLA-OFT</th><td>Web VLM</td><td>4×7.50B</td><td>1.0×</td><td>88.70</td><td>75.80</td><td>93.30</td><td class="split">56.40</td><td>31.90</td><td>74.20</td><td class="split">97.10</td><td>67.80</td><td>82.45</td></tr>
+      </tbody><tbody>
+        <tr class="table-group"><th colspan="13" scope="rowgroup">Unified policies · 1 model trained across all 4 suites</th></tr>
+        <tr class="data-row"><th scope="row">SmolVLA</th><td>Web VLM</td><td>604.9M</td><td>12.5×</td><td>68.83</td><td>25.73</td><td>47.21</td><td class="split">25.83</td><td>21.55</td><td>51.61</td><td class="split">66.55</td><td>38.15</td><td>52.35</td></tr>
+        <tr class="data-row"><th scope="row">Spike-driven VLA</th><td>Pretrain</td><td>148.6M</td><td>50.7×</td><td>84.15</td><td>34.48</td><td>61.34</td><td class="split">41.21</td><td>46.71</td><td>67.48</td><td class="split">92.40</td><td>53.99</td><td>73.19</td></tr>
+        <tr class="data-row"><th scope="row">π₀</th><td>Web VLM</td><td>3.30B</td><td>2.3×</td><td>85.00</td><td>79.00</td><td class="second">81.40</td><td class="split">13.80</td><td>6.00</td><td>68.90</td><td class="split">94.20</td><td>52.70</td><td>73.45</td></tr>
+        <tr class="data-row"><th scope="row">π₀-Fast</th><td>Web VLM</td><td>3.00B</td><td>2.5×</td><td>73.20</td><td>74.40</td><td>73.20</td><td class="split best">65.10</td><td>21.60</td><td>68.80</td><td class="split">85.50</td><td>61.69</td><td>73.60</td></tr>
+        <tr class="data-row"><th scope="row">OpenVLA-OFT<sub>m</sub> <small>(mixed suites)</small></th><td>Web VLM</td><td>7.50B</td><td>1.0×</td><td class="best">92.70</td><td>78.60</td><td class="best">91.00</td><td class="split second">55.60</td><td>21.70</td><td>68.70</td><td class="split second">97.60</td><td>65.57</td><td class="second">81.59</td></tr>
+        <tr class="data-row"><th scope="row">MINERVA-0.5M</th><td>Distill</td><td>0.54M</td><td>13,960×</td><td>8.06</td><td>63.21</td><td>3.72</td><td class="split">12.13</td><td>59.23</td><td>55.08</td><td class="split">95.05</td><td>36.45</td><td>65.75</td></tr>
+        <tr class="data-row"><th scope="row">MINERVA-5M</th><td>Distill</td><td>4.89M</td><td>1,540×</td><td>9.46</td><td>72.14</td><td>6.13</td><td class="split">39.21</td><td class="best">66.77</td><td class="second">72.20</td><td class="split">97.15</td><td>48.18</td><td>72.66</td></tr>
+        <tr class="data-row"><th scope="row">MINERVA-0.5M (scratch)</th><td>Scratch</td><td>0.55M</td><td>13,830×</td><td>4.99</td><td>64.96</td><td>9.57</td><td class="split">23.20</td><td>56.26</td><td>65.64</td><td class="split">96.15</td><td>40.55</td><td>68.35</td></tr>
+        <tr class="data-row"><th scope="row">MINERVA-5M (scratch)</th><td>Scratch</td><td>4.89M</td><td>1,540×</td><td>9.81</td><td>66.90</td><td>11.15</td><td class="split">28.02</td><td>65.16</td><td>71.34</td><td class="split">97.40</td><td>45.32</td><td>71.36</td></tr>
+        <tr class="data-row ours"><th scope="row">STAR-0.5M <span>Ours</span></th><td>Scratch</td><td>0.59M</td><td>12,750×</td><td>88.97</td><td class="best">85.13</td><td>29.55</td><td class="split">48.59</td><td class="second">66.32</td><td>72.07</td><td class="split">96.45</td><td class="second">65.95</td><td>81.20</td></tr>
+        <tr class="data-row ours"><th scope="row">STAR-5M <span>Ours</span></th><td>Scratch</td><td>4.96M</td><td>1,520×</td><td class="second">90.11</td><td class="second">80.82</td><td>51.30</td><td class="split">40.34</td><td class="best">66.77</td><td class="best">73.77</td><td class="split best">97.80</td><td class="best">66.88</td><td class="best">82.34</td></tr>
+      </tbody>
+      </table>
+    </div>
+
     <p class="measurement-note"><b>Background is the exception.</b> Background replacement calls for scene priors absent from clean LIBERO and favors web-pretrained VLAs (paper §4.2). Over the other five categories (7,417 variants), STAR-0.5M reaches 71.23%, compared with 61.89% for unified OpenVLA-OFT<sub>m</sub> and 64.10% for four-checkpoint OpenVLA-OFT.</p>
     <div class="protocol">
-      <p><b>Protocol.</b> All policies use only clean demonstrations of the 40 LIBERO tasks. The LIBERO-Plus evaluation covers 8,493 non-language variants, each rolled out once: camera 1,599, robot initial state 1,550, lighting 1,142, background 1,076, sensor noise 1,601, layout 1,525. External scores are as reported by LIBERO-Plus and Spike-driven VLA. Multi-category Plus averages weight published category rates by variant counts.</p>
-      <p><b>Why no language variants.</b> Task-ID policies map every paraphrase to the same task embedding, so they would score highly without reading text (STAR-0.5M: 90.70%). Text-conditioned VLAs score 23.00–81.00%. Excluding the category avoids penalizing VLAs for paraphrases and avoids crediting task-ID policies for invariance to text they never read.</p>
+      <p><b>Protocol.</b> All policies use only clean demonstrations of the 40 LIBERO tasks. Std. measures success over 2,000 clean rollouts. Plus covers 8,493 non-language variants, each rolled out once: camera 1,599, robot initial state 1,550, lighting 1,142, background 1,076, sensor noise 1,601, layout 1,525. External scores are as reported by LIBERO-Plus and Spike-driven VLA. Multi-category Plus averages weight published category rates by variant counts.</p>
+      <div><p>Avg. is the mean of Std. and Plus. Compression is OpenVLA’s 7.54B parameter count divided by the parameters per checkpoint. Bold and underlined scores mark first and second place among unified policies.</p>
+        <p><b>Why no language variants.</b> Task-ID policies map every paraphrase to the same task embedding, so they would score highly without reading text (STAR-0.5M: 90.70%). Text-conditioned VLAs score 23.00–81.00%. Excluding the category avoids penalizing VLAs for paraphrases and avoids crediting task-ID policies for invariance to text they never read.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -181,12 +210,17 @@
       <p>Same GPU, same protocol: FP32, batch size 1, RTX A6000, including the spatial refiner.</p>
     </div>
     <div class="eff-layout">
-      <figure class="paper-figure">
-        <button class="figure-zoom" type="button" data-zoom="./assets/paper/tableS1.svg" data-title="Paper Table S1" data-caption="Paper Table S1, original vector typesetting: deployment efficiency of OpenVLA, π0 and STAR-0.5M on an RTX A6000 (FP32, batch 1)." aria-label="Enlarge paper Table S1">
-          <img src="./assets/paper/tableS1.svg" width="243" height="141" loading="lazy" alt="Paper Table S1. Deployment efficiency on an RTX A6000, FP32, batch 1. OpenVLA: 7.54B parameters, 903.68 ms, 1.0×, 31.32 GB, 4,390.24 GFLOPs. pi0: 3.30B, 620.86 ms, 1.5×, 14.90 GB, 4,379.09 GFLOPs. STAR-0.5M: 0.59M, 4.28 ms, 211×, 0.38 GB, 0.41 GFLOPs.">
-        </button>
-        <figcaption>Paper Table S1.</figcaption>
-      </figure>
+      <div class="data-scroll" tabindex="0" role="region" aria-label="GPU inference costs">
+        <table aria-label="GPU inference costs">
+          <thead><tr><th scope="col">Model</th><th scope="col">Params</th><th scope="col">Latency (ms)</th><th scope="col">Speed ↑</th><th scope="col">VRAM (GB)</th><th scope="col">GFLOPs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">OpenVLA</th><td>7.54B</td><td>903.68</td><td>1.0×</td><td>31.32</td><td>4,390.24</td></tr>
+            <tr><th scope="row">π₀</th><td>3.30B</td><td>620.86</td><td>1.5×</td><td>14.90</td><td>4,379.09</td></tr>
+            <tr class="ours"><th scope="row">STAR-0.5M</th><td>0.59M</td><td>4.28</td><td>211×</td><td>0.38</td><td>0.41</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="efficiency-grid">
         <article><p class="runtime-label">Latency vs. OpenVLA</p><strong>211×</strong><p>lower, 4.28 ms per step</p></article>
         <article><p class="runtime-label">Peak GPU memory vs. OpenVLA</p><strong>81.6×</strong><p>lower, 0.38 GB</p></article>
@@ -228,7 +262,28 @@
         </div>
       </div>
       <div class="player-tabs" role="tablist" aria-label="Recorded conditions" id="cond-tabs"></div>
-        <p class="player-foot">Recorded at 2× playback. Timing per policy call on an Intel Core i7-14700K CPU with two PyTorch threads, covering preprocessing, prediction with ensembling and postprocessing (paper Table S2). Ten of eleven conditions ran at 20.0 Hz. The sensor-noise run reached 15.0 Hz, as it adds online noise injection and logging. <button class="text-button inline" type="button" data-zoom="./assets/paper/tableS2.svg" data-title="Paper Table S2" data-caption="Paper Table S2, original vector typesetting: CPU timing during the selected rollouts.">Open Table S2</button></p>
+        <p class="player-foot">Recorded at 2× playback. Timing per policy call on an Intel Core i7-14700K CPU with two PyTorch threads, covering preprocessing, prediction with ensembling and postprocessing. Ten of eleven conditions ran at 20.0 Hz. The sensor-noise run reached 15.0 Hz, as it adds online noise injection and logging.</p>
+        <details class="timing-data">
+          <summary>Compare timing across all 11 conditions</summary>
+          <div class="data-scroll" tabindex="0" role="region" aria-label="CPU timing by condition">
+        <table aria-label="CPU timing by condition">
+          <thead><tr><th scope="col">Condition</th><th scope="col">Calls</th><th scope="col">Median (ms)</th><th scope="col">P95 (ms)</th><th scope="col">Rate (Hz)</th><th scope="col">Key frames</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nominal</th><td>261</td><td>14.3</td><td>16.2</td><td>20.0</td><td>S1</td></tr>
+            <tr><th scope="row">Distractor layout</th><td>145</td><td>14.6</td><td>16.8</td><td>20.0</td><td>S1</td></tr>
+            <tr><th scope="row">External viewpoint</th><td>421</td><td>15.0</td><td>16.8</td><td>20.0</td><td>S1</td></tr>
+            <tr><th scope="row">Robot start state</th><td>242</td><td>14.8</td><td>16.9</td><td>20.0</td><td>S1</td></tr>
+            <tr><th scope="row">Reduced room light</th><td>564</td><td>14.8</td><td>17.0</td><td>20.0</td><td>S2</td></tr>
+            <tr><th scope="row">Changed work mat</th><td>359</td><td>14.8</td><td>17.3</td><td>20.0</td><td>S2</td></tr>
+            <tr><th scope="row">Dual-view sensor noise</th><td>564</td><td>14.5</td><td>17.4</td><td>15.0</td><td>S2</td></tr>
+            <tr><th scope="row">Target shift</th><td>269</td><td>14.6</td><td>16.8</td><td>20.0</td><td>S3</td></tr>
+            <tr><th scope="row">Physical occlusion</th><td>564</td><td>14.9</td><td>16.9</td><td>20.0</td><td>S3</td></tr>
+            <tr><th scope="row">Manual low exposure</th><td>216</td><td>15.4</td><td>17.4</td><td>20.0</td><td>S4</td></tr>
+            <tr><th scope="row">Low native resolution</th><td>564</td><td>15.3</td><td>16.8</td><td>20.0</td><td>S4</td></tr>
+          </tbody>
+        </table>
+      </div>
+        </details>
     </div>
 
     <div class="film">
@@ -265,7 +320,7 @@
 <dialog id="zoom-dialog" aria-labelledby="zoom-title">
   <div class="dialog-bar"><p id="zoom-title">Figure</p><button type="button" id="zoom-close">Close <span aria-hidden="true">×</span></button></div>
   <div class="dialog-scroll"><img id="zoom-img" alt=""></div>
-  <p id="zoom-cap"></p>
+
 </dialog>
 </body>
 </html>

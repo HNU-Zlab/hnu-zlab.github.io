@@ -1,6 +1,5 @@
 'use strict';
-/* STAR project page v2. Scientific figures and tables are the paper's own vector artwork (assets/paper/*.svg);
-   this script only drives the real-robot player, the full film, the figure dialog and the summary copy button. */
+/* STAR project page v2. This script only drives the real-robot player, the full film, the figure dialog and the summary copy button. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,16 +16,16 @@
   /* ---------------- Figure dialog ---------------- */
   const dlg = $('#zoom-dialog'), zImg = $('#zoom-img'), zScroll = $('.dialog-scroll', dlg);
   let lastFocus;
-  function openZoom(src, cap, title) {
+  function openZoom(src, alt, title) {
     lastFocus = document.activeElement;
     if (zImg.getAttribute('src') !== src) { zImg.removeAttribute('src'); zImg.src = src; }
-    zImg.alt = cap || title || 'Figure from the paper';
-    $('#zoom-cap').textContent = cap || '';
+    zImg.alt = alt || title || 'Figure from the paper';
+    zImg.classList.toggle('sample-view', src.endsWith('.png'));
     $('#zoom-title').textContent = title || 'Figure from the paper';
     if (typeof dlg.showModal === 'function') { dlg.showModal(); zScroll.scrollTop = 0; zScroll.scrollLeft = 0; }
     else window.open(src, '_blank', 'noopener');
   }
-  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => openZoom(b.dataset.zoom, b.dataset.caption, b.dataset.title)));
+  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => openZoom(b.dataset.zoom, $('img', b).alt, b.dataset.title)));
   $('#zoom-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('close', () => { if (lastFocus) lastFocus.focus({ preventScroll: true }); });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -47,13 +46,6 @@
     { id: 'blur2', g: 'extra', fig: 'S4', label: 'Low native resolution', desc: 'Both cameras capture at low native resolution (160 × 90 external, 424 × 240 wrist), followed by the same preprocessing.', t: [564, 15.3, 16.8, 20.0] }
   ];
   const GROUPS = { plus: 'LIBERO-Plus categories, recreated', ref: 'Reference', extra: 'Additional tests' };
-  // Verbatim captions of the final paper's supplementary Figures S1–S4.
-  const SFIG = {
-    S1: 'Figure S1. Bowl placement under layout, viewpoint, and start-state shifts. The nominal sequence is followed by rollouts with a basket and carton added to the workspace, a rotated external camera, and a +5° offset in the first joint’s preparation target. The external and wrist views show the same four stages in each sequence.',
-    S2: 'Figure S2. Bowl placement under three appearance shifts. Reduced room lighting preserves the cameras’ nominal automatic exposure settings. A separate rollout changes the work-mat texture. For sensor noise, independent Gaussian noise (σ = 10/255 in normalized RGB) is applied to each 256² camera image before each policy call.',
-    S3: 'Figure S3. Placement after target displacement and under physical occlusion. In the first sequence the bowl starts about 2 cm left of its nominal position. In the second, a fixed cardboard-and-paper occluder partially obstructs the scene while the bowl is picked up and placed.',
-    S4: 'Figure S4. Placement under low exposure and low native resolution. The first sequence shows the bowl through its release onto the plate with manual 7.8 ms exposure in both views. The second uses native capture at 160×90 (external) and 424×240 (wrist) at 30 FPS, followed by the same policy preprocessing.'
-  };
   const tabsHost = $('#cond-tabs'), cv = $('#cond-video'), playBtn = $('#cond-play'), framesBtn = $('#cond-frames');
   // Arrange the existing groups for display; keep condition data and the initial selection unchanged.
   const groupOrder = { ref: 0, plus: 1, extra: 2 };
@@ -107,7 +99,7 @@
     playBtn.addEventListener('click', () => playCond());
     framesBtn.addEventListener('click', () => {
       const c = COND[condIdx];
-      openZoom(`./assets/paper/fig${c.fig}.svg`, SFIG[c.fig], `Paper Figure ${c.fig} · key frames (${c.label})`);
+      openZoom(`./assets/paper/fig${c.fig}.svg`, `External and wrist camera sequences including ${c.label}`, `Key frames · ${c.label}`);
     });
     cv.addEventListener('play', () => { if (!cv.getAttribute('src')) { cv.src = cv.dataset.src; cv.play().catch(() => {}); } playBtn.textContent = 'Playing…'; });
     cv.addEventListener('pause', () => { playBtn.textContent = 'Play rollout'; });
