@@ -128,7 +128,13 @@ h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}
 .protocol b{color:var(--ink);font-weight:600}
 
 /* 04 efficiency */
-.eff-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:48px;align-items:center}
+.eff-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.eff-layout table tr>:last-child{background:#edf5ff;color:#1359ac;font-weight:650}
+.eff-layout table thead tr>:last-child{background:#dfedff}
+@media(min-width:1001px){
+  .eff-layout .data-scroll table{font-size:15px}
+  .eff-layout .data-scroll :is(th,td){padding-block:23px}
+}
 .efficiency-grid{display:grid}
 .efficiency-grid article{padding:24px 0}
 .efficiency-grid article+article{border-top:1px solid #dedee4}
@@ -338,3 +344,9 @@ dialog::backdrop{background:rgba(18,20,28,.6);backdrop-filter:blur(4px)}
   .data-scroll th,.data-scroll td{padding:11px 8px}
 }
 .protocol p+p{margin-top:12px}
+@media(max-width:480px){
+  .eff-layout .data-scroll table{font-size:12px}
+  .eff-layout .data-scroll table tr>:is(th,td){padding:14px 5px;min-width:0}
+  .eff-layout .data-scroll table tr>:first-child{padding-left:8px}
+  .eff-layout .data-scroll table tr>:last-child{padding-right:8px}
+}

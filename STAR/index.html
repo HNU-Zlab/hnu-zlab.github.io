@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/star-icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./assets/paper/fig1.svg">
-<link rel="stylesheet" href="./project.css?v=36">
+<link rel="stylesheet" href="./project.css?v=37">
 <link rel="stylesheet" href="./video-layout.css?v=2">
 <script src="./project.js?v=36" defer></script>
 </head>
@@ -118,8 +118,8 @@
     </div>
 
     <figure class="paper-figure wide-figure">
-      <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig2.svg" data-title="STAR architecture" aria-label="Enlarge paper Figure 2">
-        <img src="./assets/paper/fig2.svg" width="495" height="214" loading="lazy" alt="Paper Figure 2. STAR architecture. Clean and corrupted views share an encoder and MLP-Mixer head. (a) SID projects pre-fusion features, aligns them across views and applies variance and covariance penalties within task–camera strata. (b) SDAR refines coarse action chunks with a cross-attention spatial refiner and distills stop-gradient clean predictions into corrupted ones at both stages. Only the deployed policy, 591,199 parameters, runs at test time.">
+      <button class="figure-zoom" type="button" data-zoom="./assets/paper/fig2.svg?v=2" data-title="STAR architecture" aria-label="Enlarge paper Figure 2">
+        <img src="./assets/paper/fig2.svg?v=2" width="495" height="220" loading="lazy" alt="Paper Figure 2. STAR architecture. Clean and corrupted views share an encoder and MLP-Mixer head. (a) SID projects pre-fusion features, aligns them across views and applies variance and covariance penalties within task–camera strata. (b) SDAR refines coarse action chunks with a cross-attention spatial refiner and distills stop-gradient clean predictions into corrupted ones at both stages. Only the deployed policy, 591,199 parameters, runs at test time.">
       </button>
 
     </figure>
@@ -212,11 +212,13 @@
     <div class="eff-layout">
       <div class="data-scroll" tabindex="0" role="region" aria-label="GPU inference costs">
         <table aria-label="GPU inference costs">
-          <thead><tr><th scope="col">Model</th><th scope="col">Params</th><th scope="col">Latency (ms)</th><th scope="col">Speed ↑</th><th scope="col">VRAM (GB)</th><th scope="col">GFLOPs</th></tr></thead>
+          <thead><tr><th scope="col">Metric</th><th scope="col">OpenVLA</th><th scope="col">π₀</th><th scope="col">STAR-0.5M</th></tr></thead>
           <tbody>
-            <tr><th scope="row">OpenVLA</th><td>7.54B</td><td>903.68</td><td>1.0×</td><td>31.32</td><td>4,390.24</td></tr>
-            <tr><th scope="row">π₀</th><td>3.30B</td><td>620.86</td><td>1.5×</td><td>14.90</td><td>4,379.09</td></tr>
-            <tr class="ours"><th scope="row">STAR-0.5M</th><td>0.59M</td><td>4.28</td><td>211×</td><td>0.38</td><td>0.41</td></tr>
+            <tr><th scope="row">Params</th><td>7.54B</td><td>3.30B</td><td>0.59M</td></tr>
+            <tr><th scope="row">Latency (ms)</th><td>903.68</td><td>620.86</td><td>4.28</td></tr>
+            <tr><th scope="row">Speed ↑</th><td>1.0×</td><td>1.5×</td><td>211×</td></tr>
+            <tr><th scope="row">VRAM (GB)</th><td>31.32</td><td>14.90</td><td>0.38</td></tr>
+            <tr><th scope="row">GFLOPs</th><td>4,390.24</td><td>4,379.09</td><td>0.41</td></tr>
           </tbody>
         </table>
       </div>
