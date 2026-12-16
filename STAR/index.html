@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/star-icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./assets/paper/fig1.svg">
-<link rel="stylesheet" href="./project.css?v=39">
+<link rel="stylesheet" href="./project.css?v=40">
 <link rel="stylesheet" href="./video-layout.css?v=2">
 <script src="./project.js?v=36" defer></script>
 </head>
@@ -34,7 +34,7 @@
       <a href="#efficiency">Speed</a>
       <a href="#robot">Real robot</a>
     </div>
-    <button class="nav-paper is-soon" type="button" disabled>Paper <span class="soon-label">· Coming soon</span></button>
+    <a class="nav-paper" href="https://arxiv.org/abs/2612.23995" target="_blank" rel="noopener noreferrer">Paper ↗</a>
   </nav>
 </header>
 
@@ -58,7 +58,7 @@
       <div><dt>4.28<span>ms</span></dt><dd>per step <span>RTX A6000, batch 1</span></dd></div>
     </dl>
     <div class="hero-actions">
-      <button class="button button-soon" type="button" disabled>Paper · Coming soon</button>
+      <a class="button button-dark" href="https://arxiv.org/abs/2612.23995" target="_blank" rel="noopener noreferrer">Paper on arXiv ↗</a>
       <a class="button button-light" href="#idea">How it works</a>
     </div>
   </div>
@@ -302,8 +302,11 @@
 <section class="section paper-section wrap" id="paper" aria-labelledby="paper-title">
   <p class="eyebrow">The paper</p>
   <h2 id="paper-title">STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs</h2>
-  <p>arXiv preprint in preparation.</p>
-  <button class="button button-soon" type="button" disabled>Paper · Coming soon</button>
+  <p>Yukun Zuo, Xinyuan Yuan, Wandong Zhang, Kailun Yang, Zhao Chen, Jie Fu</p>
+  <div class="paper-links">
+    <a class="button button-dark" href="https://arxiv.org/abs/2612.23995" target="_blank" rel="noopener noreferrer">arXiv:2612.23995 ↗</a>
+    <a class="button button-light" href="https://arxiv.org/pdf/2612.23995" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+  </div>
   <div class="summary">
     <p class="summary-label">In one sentence</p>
     <p id="summary-text">STAR trains a 0.59M-parameter policy from scratch on clean LIBERO demonstrations, letting each clean view supervise an online-corrupted copy through stratified feature invariance and self-distilled action refinement. It reaches 96.45% on LIBERO and 65.95% on 8,493 non-language LIBERO-Plus variants, rivalling billion-parameter VLAs at 4.28 ms per step.</p>
@@ -315,7 +318,7 @@
 
 <footer class="site-footer wrap">
   <a class="wordmark" href="#top">✳ STAR</a>
-  <span>Stratified Invariance and Action Refinement · anonymous project page</span>
+  <span>Stratified Invariance and Action Refinement</span>
   <a href="#top">Back to top</a>
 </footer>
 

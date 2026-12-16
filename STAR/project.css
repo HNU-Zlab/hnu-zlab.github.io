@@ -26,9 +26,7 @@ sub,sup{line-height:0}
 .nav-links a:hover,.site-footer a:hover{color:var(--blue)}
 .nav-paper{background:var(--ink);color:#fff;padding:7px 15px;border-radius:999px;white-space:nowrap}
 .pdf-label{font-size:12px;letter-spacing:.05em;opacity:.6;margin-left:5px}
-/* paper entry points: arXiv page not released yet, shown as disabled "Coming soon" */
-.nav-paper.is-soon{border:0;background:#ebebef;color:#57575d;cursor:default}
-.soon-label{font-weight:450}
+.nav-paper:hover{background:#343437}
 
 /* type */
 .eyebrow{font-size:14px;line-height:1.4;font-weight:650;letter-spacing:.035em;color:var(--muted);margin-bottom:20px}
@@ -45,7 +43,6 @@ h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}
 .soft .button-light{background:#e8e8ed}
 .soft .button-light:hover{background:#dedee4}
 .button-small{padding:9px 17px;font-size:14px}
-.button-soon,.button-soon:hover{background:#ebebef;color:#57575d;cursor:default}
 .text-button{border:0;background:none;color:var(--blue);font-size:14px;font-weight:550;line-height:1.5;padding:5px 0}
 .text-button:hover{text-decoration:underline}
 .text-button.inline{padding:0;font-size:inherit}
@@ -180,6 +177,7 @@ h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}
 .film-chapters button:hover{border-color:var(--blue);color:var(--blue)}
 
 /* paper */
+.paper-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 .paper-section{text-align:center;max-width:850px}
 .paper-section h2{font-size:37px;line-height:1.2}
 .paper-section>p:not(.eyebrow){font-size:17px;color:var(--muted);margin:22px 0 28px}
